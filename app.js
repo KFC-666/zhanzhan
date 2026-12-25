@@ -1,5 +1,5 @@
 
-const VERSION = '0.17.0';
+const VERSION = '0.17.1';
 import { createRoom } from './room.js?v=0.16.1';
 // 小湛的圖（GPT 畫的，放在 pet/）
 const PET_IMG = {
@@ -480,7 +480,7 @@ function hydrateAttachments() {
   document.querySelectorAll('#chat-list [data-fpath]:not([data-done])').forEach((el) => {
     el.dataset.done = '1';
     repoFileURL(el.dataset.fpath, el.dataset.ftype).then((u) => {
-      if (el.tagName === 'IMG') el.src = u; else el.dataset.url = u;
+      if (el.tagName === 'IMG' || el.tagName === 'AUDIO') el.src = u; else el.dataset.url = u;
     }).catch(() => el.classList.add('bad'));
   });
 }
@@ -570,6 +570,7 @@ function renderChat(forceBottom) {
     const stkHTML = [...(m.sticker ? [m.sticker] : []), ...zStk].filter((id) => STICKERS.some((x) => x[0] === id)).map((id) => `<img class="sticker ${isMe ? 'mine' : ''}" src="${stickerSrc(id)}" alt="">`).join('');
     const filesHTML = (m.files || []).map((f) => {
       if (m.pending && !f.uploaded) return `<div class="bubble att"><span class="ad-file">${f.type?.startsWith('image/') ? '🖼️' : '📄'} ${esc(f.name)}</span></div>`;
+      if (f.type?.startsWith('audio/')) return `<div class="bubble voice"><span class="voice-tag">🎙️ ${esc(f.name || '語音')}</span><audio controls preload="none" data-fpath="${esc(f.path)}" data-ftype="${esc(f.type)}"></audio></div>`;
       return f.type?.startsWith('image/')
         ? `<img class="chat-img mine" data-fpath="${esc(f.path)}" data-ftype="${esc(f.type)}" alt="">`
         : `<button class="bubble att" data-fpath="${esc(f.path)}" data-ftype="${esc(f.type)}" data-fname="${esc(f.name)}">📄 ${esc(f.name)}</button>`;

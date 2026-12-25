@@ -529,3 +529,7 @@ body.kb .tabbar { display: none; }
 
 .town-pop { position: absolute; z-index: 3500; font-size: 18px; pointer-events: none; animation: townPop 1.5s ease-out forwards; }
 @keyframes townPop { from { transform: translate(-50%, 0) scale(.6); opacity: 0; } 20% { opacity: 1; transform: translate(-50%, -10px) scale(1); } to { transform: translate(-50%, -60px); opacity: 0; } }
+/* 湛湛的語音訊息（0.17.1） */
+.bubble.voice { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
+.bubble.voice .voice-tag { font-size: 12px; opacity: .75; }
+.bubble.voice audio { width: 230px; max-width: 62vw; height: 36px; }
